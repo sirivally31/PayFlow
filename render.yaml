@@ -1,10 +1,10 @@
 services:
   - type: web
-    runtime: java
+    runtime: docker
     name: payflow-api
     repo: https://github.com/sirivally31/PayFlow.git
-    buildCommand: ./mvnw clean package -DskipTests
-    startCommand: java -jar target/payflow-0.0.1-SNAPSHOT.jar
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /wallet/users
     envVars:
       - key: DATABASE_URL
@@ -13,9 +13,6 @@ services:
           property: connectionString
       - key: CORS_ALLOWED_ORIGINS
         value: https://payflow-web.onrender.com
-      - key: JAVA_VERSION
-        value: "17"
-
   - type: web
     runtime: static
     name: payflow-web
