@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
-const API_BASE = 'http://localhost:8080/wallet';
+const API_BASE = `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'}/wallet`;
 
 function App() {
   const [user, setUser] = useState(null);
@@ -115,7 +115,7 @@ function App() {
       const updatedUser = allUsers.find(u => u.upiId === upiId);
       if (updatedUser) setUser(updatedUser);
       fetchTransactions(upiId);
-    } catch (err) {
+    } catch {
       console.error('Failed to fetch user data');
     }
   };
@@ -126,7 +126,7 @@ function App() {
       const data = await response.json();
       // Backend uses "time", frontend was expecting "timestamp"
       setTransactions(data.reverse()); 
-    } catch (err) {
+    } catch {
       console.error('Failed to fetch transactions');
     }
   };

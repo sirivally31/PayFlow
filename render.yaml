@@ -1,0 +1,38 @@
+services:
+  - type: web
+    runtime: java
+    name: payflow-api
+    repo: https://github.com/sirivally31/PayFlow.git
+    buildCommand: ./mvnw clean package -DskipTests
+    startCommand: java -jar target/payflow-0.0.1-SNAPSHOT.jar
+    healthCheckPath: /wallet/users
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: payflow-db
+          property: connectionString
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://payflow-web.onrender.com
+      - key: JAVA_VERSION
+        value: "17"
+
+  - type: web
+    runtime: static
+    name: payflow-web
+    repo: https://github.com/sirivally31/PayFlow.git
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://payflow-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: payflow-db
+    plan: free
+    databaseName: payflow
+    user: payflow
